@@ -36,7 +36,15 @@ class DoorOpenLogSerializer(serializers.ModelSerializer):
     opener_type_display = serializers.CharField(source="get_opener_type_display", read_only=True)
     credential_method_display = serializers.CharField(source="get_credential_method_display", read_only=True)
     result_display = serializers.CharField(source="get_result_display", read_only=True)
+    failure_reason_display = serializers.SerializerMethodField()
 
     class Meta:
         model = DoorOpenLog
         fields = "__all__"
+
+    def get_failure_reason_display(self, obj):
+        if obj.result == DoorOpenLog.Result.SUCCESS:
+            return "开门成功"
+        if obj.failure_reason:
+            return obj.failure_reason
+        return "未知原因"

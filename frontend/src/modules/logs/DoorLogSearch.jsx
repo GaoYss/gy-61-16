@@ -12,7 +12,7 @@ export function DoorLogSearch({ data }) {
   const logs = useMemo(() => {
     return data.logs.filter((log) => {
       const matchesKeyword = keyword
-        ? `${log.opener_name}${log.device_name}${log.failure_reason}`.toLowerCase().includes(keyword.toLowerCase())
+        ? `${log.opener_name}${log.device_name}${log.failure_reason_display}`.toLowerCase().includes(keyword.toLowerCase())
         : true;
       const matchesResult = result ? log.result === result : true;
       return matchesKeyword && matchesResult;
@@ -62,7 +62,7 @@ export function DoorLogSearch({ data }) {
                 <td>{log.device_name}</td>
                 <td>{log.credential_method_display}</td>
                 <td><StatusBadge value={log.result} label={log.result_display} /></td>
-                <td>{log.failure_reason || "-"}</td>
+                <td>{log.failure_reason_display}</td>
               </tr>
             ))}
           </tbody>
